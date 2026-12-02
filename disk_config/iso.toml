@@ -2,6 +2,15 @@
 contents = """
 %post
 bootc switch --mutate-in-place --enforce-container-sigpolicy --transport registry ghcr.io/ivanbalhawan/bronk:latest
+# IVA-58: bootc before 1.17.4 never writes its "done" marker when Anaconda's
+# fstab already has ro on / (bootc-dev/bootc#2592), so bootc-fstab-edit.service
+# reruns every boot and mount prints a daemon-reload hint. Write the marker
+# ourselves in that case only. Fixed bootc writes the same line, so this stays
+# harmless after the fix ships.
+if awk '$2 == "/" && $4 ~ /(^|,)ro(,|$)/ { found = 1 } END { exit !found }' /etc/fstab &&
+   ! grep -q 'Updated by bootc-fstab-edit.service' /etc/fstab; then
+    echo '# Updated by bootc-fstab-edit.service' >> /etc/fstab
+fi
 %end
 """
 
