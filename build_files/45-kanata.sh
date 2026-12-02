@@ -1,7 +1,9 @@
 #!/bin/bash
 # kanata keyboard remapper binary (IVA-71).
-# Only the binary: the config, user service and udev rule come from the dotfiles.
-# The uinput group it needs is in system_files/usr/lib/sysusers.d/bronk-groups.conf.
+# The binary and the input group here; the udev rule is in
+# system_files/usr/lib/udev/rules.d/99-kanata.rules and the uinput group in
+# system_files/usr/lib/sysusers.d/bronk-groups.conf (IVA-48).
+# The config and user service come from the dotfiles.
 
 set -ouex pipefail
 
@@ -24,3 +26,10 @@ install -m755 "$work/kanata_linux_x64" /usr/bin/kanata
 rm -rf "$work"
 
 kanata --version
+
+# kanata reads the keyboard from /dev/input/event*, so the user needs the input group.
+# Fedora Atomic keeps input in /usr/lib/group only, and `usermod -aG input` fails
+# until it is in /etc/group too. Fresh installs start from the image's /etc/group,
+# so copy it there (IVA-48). systemd's basic.conf already declares it for sysusers.
+grep -q '^input:' /etc/group || grep '^input:' /usr/lib/group >> /etc/group
+grep -q '^input:' /etc/gshadow || echo 'input:!::' >> /etc/gshadow
