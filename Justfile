@@ -264,6 +264,13 @@ _rootful_load_image $target_image=image_name $tag=default_tag:
     #!/usr/bin/env bash
     set -eoux pipefail
 
+    # Registry images (anything not localhost/...): _build-bib pulls the current one
+    # into root's storage itself. Copying from user storage would use whatever image
+    # happens to be there, however old (IVA-79).
+    if [[ "${target_image}" == */* && "${target_image}" != localhost/* ]]; then
+        exit 0
+    fi
+
     # Check if already running as root or under sudo
     if [[ -n "${SUDO_USER:-}" || "${UID}" -eq "0" ]]; then
         echo "Already root or running under sudo, no need to load image from user podman."
@@ -309,30 +316,53 @@ _build-bib $target_image $tag $type $config: (_rootful_load_image target_image t
     args+="--use-librepo=True "
     args+="--rootfs=btrfs"
 
+    # Registry images are pulled fresh every time; local ones were loaded by _rootful_load_image
+    pull=0
+    if [[ "${target_image}" == */* && "${target_image}" != localhost/* ]]; then
+        pull=1
+    fi
+
     BUILDTMP=$(mktemp -p "${PWD}" -d -t _build-bib.XXXXXXXXXX)
 
-    sudo podman run \
-      --rm \
-      -it \
-      --privileged \
-      --pull=newer \
-      --net=host \
-      --security-opt label=type:unconfined_t \
-      -v $(pwd)/${config}:/config.toml:ro \
-      -v $BUILDTMP:/output \
-      -v /var/lib/containers/storage:/var/lib/containers/storage \
-      "${bib_image}" \
-      ${args} \
-      "${target_image}:${tag}"
+    # Everything that needs root runs under one sudo, so the password is asked once,
+    # up front. A build outlasts sudo's 5-minute timestamp, so separate sudo calls
+    # after it asked again (IVA-79).
+    sudo env \
+      PULL="${pull}" \
+      TARGET="${target_image}:${tag}" \
+      BIB_IMAGE="${bib_image}" \
+      ARGS="${args}" \
+      CONFIG="$(pwd)/${config}" \
+      BUILDTMP="${BUILDTMP}" \
+      OWNER="$(id -u):$(id -g)" \
+      bash -euo pipefail -c '
+        if [[ "$PULL" == 1 ]]; then
+          podman pull "$TARGET"
+        fi
+        podman run \
+          --rm \
+          -it \
+          --privileged \
+          --pull=newer \
+          --net=host \
+          --security-opt label=type:unconfined_t \
+          -v "$CONFIG":/config.toml:ro \
+          -v "$BUILDTMP":/output \
+          -v /var/lib/containers/storage:/var/lib/containers/storage \
+          "$BIB_IMAGE" \
+          $ARGS \
+          "$TARGET"
+        echo "Built from $TARGET, image ID $(podman image inspect "$TARGET" --format "{{ '{{.Id}}' }}")"
 
-    mkdir -p output
-    # mv can't replace a non-empty dir, so drop the previous build of the same type first
-    for item in "$BUILDTMP"/*; do
-      sudo rm -rf "output/$(basename "$item")"
-    done
-    sudo mv -f $BUILDTMP/* output/
-    sudo rmdir $BUILDTMP
-    sudo chown -R $USER:$USER output/
+        mkdir -p output
+        # mv cannot replace a non-empty dir, so drop the previous build of the same type first
+        for item in "$BUILDTMP"/*; do
+          rm -rf "output/$(basename "$item")"
+        done
+        mv -f "$BUILDTMP"/* output/
+        rmdir "$BUILDTMP"
+        chown -R "$OWNER" output/
+      '
 
 # Podman builds the image from the Containerfile and creates a bootable image
 # Parameters:

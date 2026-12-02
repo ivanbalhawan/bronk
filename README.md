@@ -87,9 +87,11 @@ just --list           # everything else
 Installer ISO, built locally from the published image (only needed for new installs):
 
 ```bash
-podman pull ghcr.io/ivanbalhawan/bronk:latest
 just build-iso ghcr.io/ivanbalhawan/bronk latest   # -> output/bootiso/install.iso
 ```
+
+It pulls the current image into root's storage first, asks for the sudo
+password once, and prints the image ID it built from.
 
 Tags published by CI: `latest`, `45`, `YYYYMMDD`, `latest-YYYYMMDD`, plus
 git-SHA variants.
