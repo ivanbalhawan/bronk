@@ -11,6 +11,9 @@ image: machine-specific secrets are set up on the machine after install.
 
 - Extra packages: `bat`, `btop`, `eza`, `fastfetch`, `fd-find`, `fzf`, `neovim`,
   `pipx`, `ranger`, `ripgrep`, `tailscale`, `tldr`, `uv`, `zoxide`
+- Removed: the Firefox RPM (Flathub Firefox instead), `htop`, `nvtop`, GNOME
+  Tour, Parental Controls (`malcontent-control`) and System Monitor (Resources
+  instead)
 - `podman.socket` and `tailscaled.service` enabled
 - Anything under [`system_files/`](./system_files) is copied onto `/`
 
