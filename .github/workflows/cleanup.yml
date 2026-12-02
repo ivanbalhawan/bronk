@@ -2,11 +2,14 @@
 name: Clean up old GHCR images
 # Every build pushes a ~3.2 GB image version plus a cosign .sig version, and old
 # versions keep their date tags, so "delete untagged" alone removes nothing.
-# This keeps the newest 8 tagged images (plus whatever `latest` and `45` point
+# This keeps the newest 14 tagged images (plus whatever `latest` and `45` point
 # to) and deletes the rest along with their signatures. (IVA-30)
+# With daily builds that's about two weeks of `YYYYMMDD` tags to switch back
+# to, a bit less when merges to main add builds. Older states stay reachable
+# on each machine through its local rollback deployment. (IVA-57)
 on:
   schedule:
-    - cron: '0 6 * * 2'  # 06:00 UTC every Tuesday, a day after the weekly build
+    - cron: '0 7 * * 2'  # 07:00 UTC every Tuesday, after that day's build
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,7 +34,7 @@ jobs:
         uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           package: bronk
-          keep-n-tagged: 8
+          keep-n-tagged: 14
           exclude-tags: latest,45
           delete-untagged: true
           delete-orphaned-images: true

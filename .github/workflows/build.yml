@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 6 * * 1'  # 06:00 UTC every Monday
+    - cron: '0 6 * * *'  # 06:00 UTC daily, after ublue's base rebuild (~03:30 UTC) (IVA-57)
   push:
     branches:
       - main

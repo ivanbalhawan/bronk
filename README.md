@@ -2,7 +2,7 @@
 
 Personal Fedora Silverblue image built on
 [`ghcr.io/ublue-os/silverblue-main:45`](https://github.com/ublue-os/main).
-GitHub Actions builds it weekly, signs it with cosign and publishes it
+GitHub Actions builds it daily, signs it with cosign and publishes it
 publicly to `ghcr.io/ivanbalhawan/bronk`. Pulling needs no login; machines
 trust it through the cosign signature. Never put secrets in this repo or the
 image: machine-specific secrets are set up on the machine after install.

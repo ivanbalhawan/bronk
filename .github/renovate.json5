@@ -25,7 +25,7 @@
       "matchUpdateTypes": ["pin", "pinDigest"]
     },
     // Keep the base image on its moving tag. ublue rebuilds it about daily
-    // and the weekly build picks up the latest; pinning it would mean a
+    // and our daily build picks up the latest; pinning it would mean a
     // digest-bump PR every day. Major bumps (e.g. 45 -> 46) still get a PR.
     {
       "matchDatasources": ["docker"],
