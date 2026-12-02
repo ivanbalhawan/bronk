@@ -62,7 +62,7 @@ machines already trust. The merged image stops trusting the old key.
 **Leaked key:** someone holding the old key can sign images your machines
 accept until each machine installs the rotated image. Trigger a build right
 after merging and update the machines (`sudo bootc upgrade`) instead of waiting
-for the weekly run.
+for the daily run.
 
 ## Replace only the standby key
 
