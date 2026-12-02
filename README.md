@@ -16,17 +16,23 @@ image: machine-specific secrets are set up on the machine after install.
 
 ## Using it
 
-From stock Silverblue, rebase in two steps. The first is unverified because
-stock Silverblue doesn't know this image's signing key yet. The second
-enforces signatures:
+From stock Silverblue, switch in two steps. The first is unverified because
+stock Silverblue doesn't know this image's signing key yet. It uses
+`rpm-ostree rebase` because a stock install may be booted from an OSTree
+commit rather than a container image, and `rpm-ostree` handles both. The
+second step runs on bronk, which ships the key, and enforces signatures from
+then on:
 
 ```bash
 sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/ivanbalhawan/bronk:latest
 systemctl reboot
 
-sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ivanbalhawan/bronk:latest
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/ivanbalhawan/bronk:latest
 systemctl reboot
 ```
+
+Check with `rpm-ostree status`: the origin should read
+`ostree-image-signed:docker://ghcr.io/ivanbalhawan/bronk:latest`.
 
 ### Tailscale
 
@@ -85,5 +91,6 @@ just build-iso ghcr.io/ivanbalhawan/bronk latest   # -> output/bootiso/install.i
 Tags published by CI: `latest`, `45`, `YYYYMMDD`, `latest-YYYYMMDD`, plus
 git-SHA variants.
 
-Reference for the upstream template (Justfile recipes, disk builds, NVIDIA):
-[`docs/template-README.md`](./docs/template-README.md).
+The build tooling (Justfile, `disk_config/`, CI) follows ublue's
+[`image-template`](https://github.com/ublue-os/image-template); its README
+covers the Justfile recipes and disk builds.

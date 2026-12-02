@@ -61,7 +61,7 @@ machines already trust. The merged image stops trusting the old key.
 
 **Leaked key:** someone holding the old key can sign images your machines
 accept until each machine installs the rotated image. Trigger a build right
-after merging and update the machines (`rpm-ostree upgrade`) instead of waiting
+after merging and update the machines (`sudo bootc upgrade`) instead of waiting
 for the weekly run.
 
 ## Replace only the standby key
@@ -80,10 +80,10 @@ standby, `rm cosign-standby.key`, then open a PR and merge it.
 Machines can't be moved to a new key through an update. Make a new key pair
 for both roles (`cosign generate-key-pair`, then
 `just replace-standby-key`), set `SIGNING_SECRET`, merge, and re-trust each
-machine by hand using the same two-step rebase as a first install (see
+machine by hand using the same two-step switch as a first install (see
 [README](../README.md#using-it)).
 
 ## Machines that missed updates
 
 A machine that missed two rotations trusts neither current key and refuses
-updates. Recover it with the same two-step rebase.
+updates. Recover it with the same two-step switch.
