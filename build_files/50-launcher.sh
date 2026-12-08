@@ -5,13 +5,12 @@
 set -ouex pipefail
 
 # Hide from the app grid; the apps stay installed and runnable.
-#   btop, nvim, ranger: terminal apps, run from Ptyxis
+#   btop, nvim: terminal apps, run from Ptyxis
 #   Yelp (Help): kept installed for the Help links in apps (IVA-47)
 # Tour, Parental Controls and System Monitor are removed in 30-packages.sh.
 HIDDEN=(
     btop
     nvim
-    ranger
     org.gnome.Yelp
 )
 for app in "${HIDDEN[@]}"; do
