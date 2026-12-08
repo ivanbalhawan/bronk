@@ -42,7 +42,6 @@ dnf5 install -y \
     fzf \
     neovim \
     pipx \
-    ranger \
     ripgrep \
     tailscale \
     tldr \

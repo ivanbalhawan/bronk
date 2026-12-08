@@ -5,7 +5,7 @@
 set -ouex pipefail
 
 # Keep in sync with the dnf5 install list in 30-packages.sh, plus kanata (45-kanata.sh): "<package> <command to run>"
-# The build has no terminal; TERM is set because some tools (ranger) need one even for --version.
+# The build has no terminal; TERM is set because some tools need one even for --version.
 while read -r pkg cmd; do
     if ! out=$(TERM=xterm-256color bash -c "$cmd" </dev/null 2>&1); then
         set +x
@@ -22,7 +22,6 @@ fd-find  fd --version
 fzf      fzf --version
 neovim   nvim --version
 pipx     pipx --version
-ranger   ranger --version
 ripgrep  rg --version
 tailscale tailscale version
 tldr     tldr --version
