@@ -40,6 +40,8 @@ dnf5 install -y \
     fastfetch \
     fd-find \
     fzf \
+    gh \
+    glab \
     neovim \
     pipx \
     ripgrep \
