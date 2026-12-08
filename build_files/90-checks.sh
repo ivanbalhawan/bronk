@@ -5,6 +5,8 @@
 set -ouex pipefail
 
 # Keep in sync with the dnf5 install list in 30-packages.sh, plus kanata (45-kanata.sh): "<package> <command to run>"
+# Except glab: it creates $HOME/.config on every start, even for --version, and
+# /root (a symlink to /var/roothome) points nowhere until boot, so it can't run here.
 # The build has no terminal; TERM is set because some tools need one even for --version.
 while read -r pkg cmd; do
     if ! out=$(TERM=xterm-256color bash -c "$cmd" </dev/null 2>&1); then
@@ -21,7 +23,6 @@ fastfetch fastfetch --version
 fd-find  fd --version
 fzf      fzf --version
 gh       gh --version
-glab     glab --version
 neovim   nvim --version
 pipx     pipx --version
 ripgrep  rg --version
