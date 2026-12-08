@@ -20,6 +20,8 @@ eza      eza --version
 fastfetch fastfetch --version
 fd-find  fd --version
 fzf      fzf --version
+gh       gh --version
+glab     glab --version
 neovim   nvim --version
 pipx     pipx --version
 ripgrep  rg --version

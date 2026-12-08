@@ -9,8 +9,8 @@ image: machine-specific secrets are set up on the machine after install.
 
 ## What's different from silverblue-main
 
-- Extra packages: `bat`, `btop`, `eza`, `fastfetch`, `fd-find`, `fzf`, `neovim`,
-  `pipx`, `ripgrep`, `tailscale`, `tldr`, `uv`, `zoxide`
+- Extra packages: `bat`, `btop`, `eza`, `fastfetch`, `fd-find`, `fzf`, `gh`,
+  `glab`, `neovim`, `pipx`, `ripgrep`, `tailscale`, `tldr`, `uv`, `zoxide`
 - Removed: the Firefox RPM (Flathub Firefox instead), `htop`, `nvtop`, GNOME
   Tour, Parental Controls (`malcontent-control`) and System Monitor (Resources
   instead)
