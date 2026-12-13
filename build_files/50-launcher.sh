@@ -10,7 +10,7 @@ set -ouex pipefail
 # Tour, Parental Controls and System Monitor are removed in 30-packages.sh.
 HIDDEN=(
     btop
-    nvim
+    org.neovim.nvim  # nvim.desktop before neovim 0.13
     org.gnome.Yelp
 )
 for app in "${HIDDEN[@]}"; do
