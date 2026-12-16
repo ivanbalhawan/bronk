@@ -8,9 +8,12 @@ set -ouex pipefail
 # Only display fields change. ID=fedora, VERSION_ID, VARIANT_ID and CPE_NAME stay:
 # dnf, toolbox, distrobox and Flatpak use them to recognise Fedora.
 # Edit the base's file in place, so its version fields stay current.
+# PRETTY_NAME is rebuilt from VERSION rather than matched on the base's wording,
+# which the base changes ("Fedora Linux 45 (...)" became "Fedora Remix GNOME (...)").
+base_version=$(. /usr/lib/os-release; echo "${VERSION:-$VERSION_ID}")
 sed -i \
     -e 's/^NAME=.*/NAME="bronk"/' \
-    -e 's/^PRETTY_NAME="Fedora Linux /PRETTY_NAME="bronk /' \
+    -e "s|^PRETTY_NAME=.*|PRETTY_NAME=\"bronk ${base_version}\"|" \
     -e 's/^LOGO=.*/LOGO=bronk/' \
     -e 's/^DEFAULT_HOSTNAME=.*/DEFAULT_HOSTNAME="bronk"/' \
     -e 's/^ANSI_COLOR=.*/ANSI_COLOR="0;38;2;255;106;0"/' \
