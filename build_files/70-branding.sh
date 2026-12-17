@@ -5,8 +5,10 @@
 set -ouex pipefail
 
 ### os-release: the name GNOME, fastfetch, the boot menu and first-boot setup show
-# Only display fields change. ID=fedora, VERSION_ID, VARIANT_ID and CPE_NAME stay:
-# dnf, toolbox, distrobox and Flatpak use them to recognise Fedora.
+# Only display fields change. ID, ID_LIKE, VERSION_ID, VARIANT_ID and CPE_NAME stay
+# as the base sets them: dnf, toolbox, distrobox and Flatpak use them to recognise
+# Fedora. The base now identifies as ID=fedora-remix with ID_LIKE=fedora; we keep
+# that rather than claim ID=fedora, and the check below accepts either.
 # Edit the base's file in place, so its version fields stay current.
 # PRETTY_NAME is rebuilt from VERSION rather than matched on the base's wording,
 # which the base changes ("Fedora Linux 45 (...)" became "Fedora Remix GNOME (...)").
@@ -44,7 +46,8 @@ fail() { echo "ERROR: branding: $*" >&2; exit 1; }
 . /usr/lib/os-release
 [[ "$NAME" == "bronk" ]]                || fail "os-release NAME is '$NAME'"
 [[ "$PRETTY_NAME" == bronk\ * ]]        || fail "os-release PRETTY_NAME is '$PRETTY_NAME'"
-[[ "$ID" == "fedora" ]]                 || fail "os-release ID changed to '$ID'"
+[[ "$ID" == "fedora" || " ${ID_LIKE:-} " == *" fedora "* ]] \
+    || fail "os-release no longer identifies as Fedora: ID='$ID' ID_LIKE='${ID_LIKE:-}'"
 [[ -n "$VERSION_ID" ]]                  || fail "os-release VERSION_ID is missing"
 [[ "$LOGO" == "bronk" ]]                || fail "os-release LOGO is '$LOGO'"
 [[ -f /usr/share/icons/hicolor/scalable/apps/bronk.svg ]] || fail "bronk icon missing"
