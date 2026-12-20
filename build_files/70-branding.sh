@@ -6,9 +6,10 @@ set -ouex pipefail
 
 ### os-release: the name GNOME, fastfetch, the boot menu and first-boot setup show
 # Only display fields change. ID, ID_LIKE, VERSION_ID, VARIANT_ID and CPE_NAME stay
-# as the base sets them: dnf, toolbox, distrobox and Flatpak use them to recognise
-# Fedora. The base now identifies as ID=fedora-remix with ID_LIKE=fedora; we keep
-# that rather than claim ID=fedora, and the check below accepts either.
+# as the base sets them: dnf, distrobox and Flatpak use them to recognise Fedora.
+# The base now identifies as ID=fedora-remix with ID_LIKE=fedora; we keep that
+# rather than claim ID=fedora, and the check below accepts either. Toolbox is the
+# exception: it reads only ID, so it gets its release from toolbox.conf (below).
 # Edit the base's file in place, so its version fields stay current.
 # PRETTY_NAME is rebuilt from VERSION rather than matched on the base's wording,
 # which the base changes ("Fedora Linux 45 (...)" became "Fedora Remix GNOME (...)").
@@ -22,6 +23,22 @@ sed -i \
     -e 's|^HOME_URL=.*|HOME_URL="https://github.com/ivanbalhawan/bronk"|' \
     -e 's|^BUG_REPORT_URL=.*|BUG_REPORT_URL="https://github.com/ivanbalhawan/bronk/issues"|' \
     /usr/lib/os-release
+
+### Toolbox default release
+# Toolbox matches the host on os-release ID alone and ignores ID_LIKE. With
+# ID=fedora-remix it doesn't recognise the host, so it falls back to Fedora and
+# the release built into toolbox (44 in toolbox 0.4). So plain `toolbox
+# enter`/`run` looked for fedora-toolbox-44 on a Fedora 45 host. Pin the release
+# to the base's VERSION_ID, read at build time so it follows rebases.
+# This replaces the toolbox package's all-commented example file.
+toolbox_release=$(. /usr/lib/os-release; echo "$VERSION_ID")
+cat > /etc/containers/toolbox.conf <<EOF
+# Written by bronk's build (build_files/70-branding.sh). The base's os-release
+# ID (fedora-remix) isn't one toolbox knows, so without this it would default
+# to the release built into toolbox instead of the host's.
+[general]
+release = "${toolbox_release}"
+EOF
 
 ### Icons (the LOGO= name above) and the login-screen logo override
 gtk-update-icon-cache -f /usr/share/icons/hicolor
@@ -49,6 +66,8 @@ fail() { echo "ERROR: branding: $*" >&2; exit 1; }
 [[ "$ID" == "fedora" || " ${ID_LIKE:-} " == *" fedora "* ]] \
     || fail "os-release no longer identifies as Fedora: ID='$ID' ID_LIKE='${ID_LIKE:-}'"
 [[ -n "$VERSION_ID" ]]                  || fail "os-release VERSION_ID is missing"
+grep -qx "release = \"${VERSION_ID}\"" /etc/containers/toolbox.conf \
+    || fail "toolbox.conf doesn't set release to ${VERSION_ID}"
 [[ "$LOGO" == "bronk" ]]                || fail "os-release LOGO is '$LOGO'"
 [[ -f /usr/share/icons/hicolor/scalable/apps/bronk.svg ]] || fail "bronk icon missing"
 logo=$(GSETTINGS_BACKEND=memory gsettings get org.gnome.login-screen logo)
