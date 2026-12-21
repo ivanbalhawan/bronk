@@ -1,11 +1,11 @@
 # bronk_ brand kit
 
-> **How the image uses this kit** (IVA-65, `build_files/70-branding.sh`):
+> **How the image uses this kit** (IVA-65, `build_files/shared/70-os-release.sh` and `build_files/desktop/75-branding.sh`):
 >
-> - `svg/bronk-icon.svg` and `png/bronk-icon/*` are installed as the `bronk` icon in `system_files/usr/share/icons/hicolor/`. `LOGO=bronk` in os-release points at it.
-> - `system_files/usr/share/pixmaps/bronk-gdm-logo.png` (login screen) and `system_files/usr/share/bronk/plymouth-watermark.png` (boot splash) are both `png/bronk-lockup-1024w.png` scaled to 43 px high, the height of Fedora's own login logo.
+> - `svg/bronk-icon.svg` and `png/bronk-icon/*` are installed as the `bronk` icon in `system_files/desktop/usr/share/icons/hicolor/`. `LOGO=bronk` in bronk's os-release points at it; bronk-server ships no icons and keeps the base's `LOGO`.
+> - `system_files/desktop/usr/share/pixmaps/bronk-gdm-logo.png` (login screen) and `system_files/desktop/usr/share/bronk/plymouth-watermark.png` (boot splash) are both `png/bronk-lockup-1024w.png` scaled to 43 px high, the height of Fedora's own login logo.
 > - The boot splash is **not** the `plymouth/bronk` script theme below. The image keeps Fedora's `bgrt` theme (the laptop maker's logo and a spinner) and only replaces its Fedora watermark with the bronk lockup. The script theme is kept here untested, for later.
-> - The fastfetch logo is ASCII art in `system_files/usr/share/bronk/fastfetch-logo.txt`, drawn from the mark.
+> - The fastfetch logo is ASCII art in `system_files/shared/usr/share/bronk/fastfetch-logo.txt`, drawn from the mark. Both images use it; each has its own config in `system_files/{desktop,server}/etc/xdg/fastfetch/`.
 
 The mark is a blocky **b** plus an orange cursor block, drawn on a 64-unit grid. The wordmark is JetBrains Mono ExtraBold, converted to outlines (no font needed to open these files). The cursor stays orange; everything else is ink `#f5f5f0` on dark or `#0d0d0d` on light.
 

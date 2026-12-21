@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks for the default keyboard shortcuts and accent color (IVA-72).
-# Runs after 70-branding.sh, which compiles the gschema overrides.
+# Runs after 75-branding.sh, which compiles the gschema overrides.
 # The settings themselves are in system_files/desktop/: zz1-bronk.gschema.override
 # and /etc/dconf/db/local.d/20-bronk-keybindings.
 

@@ -15,7 +15,8 @@
 #   desktop/50-launcher   app grid: hide extras, default folders (IVA-67)
 #   shared/60-services    systemd units to enable
 #   desktop/65-services   desktop-only units
-#   desktop/70-branding   os-release, logos, login screen, boot splash (IVA-65)
+#   shared/70-os-release  image name in os-release, toolbox release (IVA-65)
+#   desktop/75-branding   logo, login screen, wallpapers, boot splash (IVA-65)
 #   desktop/80-desktop    checks for the default shortcuts and accent color (IVA-72)
 #   shared/90-checks      smoke checks for the shared steps
 #   desktop/91-checks     smoke checks for the desktop steps
