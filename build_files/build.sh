@@ -20,6 +20,7 @@
 #   desktop/80-desktop    checks for the default shortcuts and accent color (IVA-72)
 #   shared/90-checks      smoke checks for the shared steps
 #   desktop/91-checks     smoke checks for the desktop steps
+#   server/91-checks      smoke checks for the server: libvirt, Cockpit, headless (IVA-104)
 #   desktop/99-iso-repos  Fedora repos for ISO builds; keep it last
 # To add a step, add an executable NN-name.sh to the right folder; the number
 # sets its place. File names must be unique across the folders.
