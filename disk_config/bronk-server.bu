@@ -15,6 +15,9 @@
 # Nothing secret goes in here; the repo is public. By hand after install:
 #   - sudo passwd core     (Cockpit logs in with a password)
 #   - sudo tailscale up    (joins the tailnet)
+#   - sudo tailscale serve --bg https+insecure://127.0.0.1:9090
+#                          (Cockpit at https://<hostname>.<tailnet>.ts.net/; it
+#                          listens on localhost only, IVA-102)
 #   - Wi-Fi, if the machine has no cable: steps 2 and 3 need a network
 variant: fcos
 version: 1.6.0
