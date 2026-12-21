@@ -1,8 +1,8 @@
 #!/bin/bash
 # kanata keyboard remapper binary (IVA-71).
 # The binary and the input group here; the udev rule is in
-# system_files/usr/lib/udev/rules.d/99-kanata.rules and the uinput group in
-# system_files/usr/lib/sysusers.d/bronk-groups.conf (IVA-48).
+# system_files/desktop/usr/lib/udev/rules.d/99-kanata.rules and the uinput group in
+# system_files/desktop/usr/lib/sysusers.d/bronk-groups.conf (IVA-48).
 # The config and user service come from the dotfiles.
 
 set -ouex pipefail

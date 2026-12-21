@@ -4,7 +4,7 @@
 # ahead of time so a rotation needs no transition period (docs/signing.md).
 # keyPaths is "any of these keys". Two separate sigstoreSigned entries would
 # instead require BOTH signatures. The matching registries.d/bronk.yaml comes
-# from system_files/ (10-files.sh).
+# from system_files/shared/ (10-files.sh).
 
 set -ouex pipefail
 

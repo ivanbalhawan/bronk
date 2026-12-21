@@ -1,10 +1,11 @@
 #!/bin/bash
-# Smoke checks: fail the build if an installed tool doesn't run, or a file or
-# service the earlier scripts set up is missing (IVA-23).
+# Smoke checks for the shared steps: fail the build if an installed tool
+# doesn't run, or a file or service the earlier scripts set up is missing
+# (IVA-23). Desktop-only checks are in desktop/91-checks.sh.
 
 set -ouex pipefail
 
-# Keep in sync with the dnf5 install list in 30-packages.sh, plus kanata (45-kanata.sh): "<package> <command to run>"
+# Keep in sync with the dnf5 install list in 30-packages.sh: "<package> <command to run>"
 # Except glab: it creates $HOME/.config on every start, even for --version, and
 # /root (a symlink to /var/roothome) points nowhere until boot, so it can't run here.
 # The build has no terminal; TERM is set because some tools need one even for --version.
@@ -30,17 +31,7 @@ tailscale tailscale version
 tldr     tldr --version
 uv       uv --version
 zoxide   zoxide --version
-kanata   kanata --version
 CHECKS
-systemd-sysusers --dry-run /usr/lib/sysusers.d/bronk-groups.conf
-# Device rules for kanata and the ZSA keyboard (IVA-48). Their groups only exist
-# after sysusers runs at boot, so look names up late (as udevd does when it has to).
-# Then the input group kanata needs.
-udevadm verify --resolve-names=late /usr/lib/udev/rules.d/50-zsa.rules /usr/lib/udev/rules.d/99-kanata.rules
-grep -q '^input:' /etc/group
-grep -q '^input:' /etc/gshadow
+grep -qxF '  ghcr.io/ivanbalhawan/bronk:' /etc/containers/registries.d/bronk.yaml
 systemctl is-enabled podman.socket
-systemctl is-enabled bronk-flatpak-preinstall.service
 systemctl is-enabled tailscaled.service
-ls /usr/share/flatpak/preinstall.d/*.preinstall
-if rpm -q firefox; then echo "ERROR: firefox package still installed" >&2; exit 1; fi

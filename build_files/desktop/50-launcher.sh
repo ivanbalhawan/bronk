@@ -1,13 +1,13 @@
 #!/bin/bash
-# App grid cleanup (IVA-67). Runs after 30-packages.sh.
-# Folders come from system_files/etc/dconf/db/local.d/10-bronk-app-folders.
+# App grid cleanup (IVA-67). Runs after 25-removals.sh and 30-packages.sh.
+# Folders come from system_files/desktop/etc/dconf/db/local.d/10-bronk-app-folders.
 
 set -ouex pipefail
 
 # Hide from the app grid; the apps stay installed and runnable.
 #   btop, nvim: terminal apps, run from Ptyxis
 #   Yelp (Help): kept installed for the Help links in apps (IVA-47)
-# Tour, Parental Controls and System Monitor are removed in 30-packages.sh.
+# Tour, Parental Controls and System Monitor are removed in 25-removals.sh.
 HIDDEN=(
     btop
     org.neovim.nvim  # nvim.desktop before neovim 0.13

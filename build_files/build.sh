@@ -1,22 +1,47 @@
 #!/bin/bash
-# Runs the numbered build scripts next to it, in order (IVA-49):
-#   10-files     system_files/ onto /
-#   20-signing   image signature trust (docs/signing.md)
-#   30-packages  dnf5 removals and installs, base-package guard
-#   40-fonts     Nerd Fonts (IVA-66)
-#   45-kanata    kanata binary (IVA-71)
-#   50-launcher  app grid: hide extras, default folders (IVA-67)
-#   60-services  systemd units to enable
-#   70-branding  os-release, logos, login screen, boot splash (IVA-65)
-#   80-desktop   checks for the default shortcuts and accent color (IVA-72)
-#   90-checks    smoke checks
-#   99-iso-repos Fedora repos for ISO builds; keep it last
-# To add a step, add an executable NN-name.sh; the number sets its place.
+# Runs the numbered build scripts for one image, in order (IVA-49, IVA-98).
+# VARIANT (a build argument in the Containerfile) picks the image:
+#   desktop  bronk, on silverblue-main
+#   server   bronk-server, on ucore-hci
+# Scripts in shared/ run for both; scripts in desktop/ or server/ only for that
+# image. They're merged into one list and run by number, whatever folder
+# they're in:
+#   shared/10-files       system_files/shared/, then system_files/$VARIANT/, onto /
+#   shared/20-signing     image signature trust (docs/signing.md)
+#   desktop/25-removals   Firefox package, htop, nvtop, unused GNOME apps
+#   shared/30-packages    dnf5 installs, base-package guard
+#   desktop/40-fonts      Nerd Fonts (IVA-66)
+#   desktop/45-kanata     kanata binary (IVA-71)
+#   desktop/50-launcher   app grid: hide extras, default folders (IVA-67)
+#   shared/60-services    systemd units to enable
+#   desktop/65-services   desktop-only units
+#   desktop/70-branding   os-release, logos, login screen, boot splash (IVA-65)
+#   desktop/80-desktop    checks for the default shortcuts and accent color (IVA-72)
+#   shared/90-checks      smoke checks for the shared steps
+#   desktop/91-checks     smoke checks for the desktop steps
+#   desktop/99-iso-repos  Fedora repos for ISO builds; keep it last
+# To add a step, add an executable NN-name.sh to the right folder; the number
+# sets its place. File names must be unique across the folders.
 
 set -ouex pipefail
 
-scripts=("$(dirname "$0")"/[0-9][0-9]-*.sh)
-[[ -e "${scripts[0]}" ]] || { echo "ERROR: no numbered build scripts found" >&2; exit 1; }
+here=$(dirname "$0")
+case "${VARIANT:-}" in
+    desktop|server) ;;
+    *) echo "ERROR: VARIANT must be desktop or server, got '${VARIANT:-}'" >&2; exit 1 ;;
+esac
+export VARIANT
+
+shopt -s nullglob
+scripts=("$here"/shared/[0-9][0-9]-*.sh "$here/$VARIANT"/[0-9][0-9]-*.sh)
+shopt -u nullglob
+[[ ${#scripts[@]} -gt 0 ]] || { echo "ERROR: no numbered build scripts found" >&2; exit 1; }
+
+# Sort by file name (not path) so the folders interleave by number.
+dupes=$(printf '%s\n' "${scripts[@]##*/}" | sort | uniq -d)
+[[ -z "$dupes" ]] || { echo "ERROR: build script names used twice: $dupes" >&2; exit 1; }
+mapfile -t scripts < <(for s in "${scripts[@]}"; do printf '%s\t%s\n' "${s##*/}" "$s"; done | LC_ALL=C sort | cut -f2)
+
 for script in "${scripts[@]}"; do
     "$script"
 done

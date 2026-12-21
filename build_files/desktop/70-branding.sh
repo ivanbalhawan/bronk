@@ -1,6 +1,6 @@
 #!/bin/bash
 # bronk name and logo wherever the OS shows them (IVA-65). Runs
-# after system_files/ is copied in. Source artwork lives in branding/.
+# after system_files/desktop/ is copied in. Source artwork lives in branding/.
 
 set -ouex pipefail
 
@@ -33,7 +33,7 @@ sed -i \
 # This replaces the toolbox package's all-commented example file.
 toolbox_release=$(. /usr/lib/os-release; echo "$VERSION_ID")
 cat > /etc/containers/toolbox.conf <<EOF
-# Written by bronk's build (build_files/70-branding.sh). The base's os-release
+# Written by bronk's build (build_files/desktop/70-branding.sh). The base's os-release
 # ID (fedora-remix) isn't one toolbox knows, so without this it would default
 # to the release built into toolbox instead of the host's.
 [general]
