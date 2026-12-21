@@ -7,6 +7,11 @@ publicly to `ghcr.io/ivanbalhawan/bronk`. Pulling needs no login; machines
 trust it through the cosign signature. Never put secrets in this repo or the
 image: machine-specific secrets are set up on the machine after install.
 
+The same repo also builds `ghcr.io/ivanbalhawan/bronk-server`, a headless
+home server image on [`ghcr.io/ublue-os/ucore-hci:stable`](https://github.com/ublue-os/ucore),
+signed with the same key. It gets the shared build steps (`build_files/shared/`)
+and is still being set up; this README covers bronk.
+
 ## What's different from silverblue-main
 
 - Extra packages: `bat`, `btop`, `eza`, `fastfetch`, `fd-find`, `fzf`, `gh`,

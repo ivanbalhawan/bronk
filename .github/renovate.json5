@@ -24,12 +24,14 @@
       "automerge": true,
       "matchUpdateTypes": ["pin", "pinDigest"]
     },
-    // Keep the base image on its moving tag. ublue rebuilds it about daily
-    // and our daily build picks up the latest; pinning it would mean a
-    // digest-bump PR every day. Major bumps (e.g. 45 -> 46) still get a PR.
+    // Keep the base images on their moving tags. ublue rebuilds them about
+    // daily and our daily build picks up the latest; pinning them would mean
+    // a digest-bump PR every day. silverblue-main's major bumps (e.g. 45 -> 46)
+    // still get a PR. ucore-hci:stable has no release in its tag: it follows
+    // CoreOS stable on purpose (IVA-97), so it never gets one.
     {
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/ublue-os/silverblue-main"],
+      "matchPackageNames": ["ghcr.io/ublue-os/silverblue-main", "ghcr.io/ublue-os/ucore-hci"],
       "pinDigests": false
     },
     {

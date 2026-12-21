@@ -218,7 +218,11 @@ generate-build-tags $target_image=image_name $tag=default_tag:
         BUILD_TAGS+=("${DATE}-${GIT_SHA}")
     fi
 
-    BUILD_TAGS+=("45")
+    # The base's Fedora release, read from the built image: bronk-server
+    # follows CoreOS stable, which can be on a different release (IVA-97).
+    FEDORA_VERSION=$(podman run --rm --entrypoint /usr/bin/bash "${target_image}:${tag}" -c '. /usr/lib/os-release && echo "${VERSION_ID}"')
+    [[ "${FEDORA_VERSION}" =~ ^[0-9]+$ ]] || { echo "ERROR: unexpected VERSION_ID '${FEDORA_VERSION}'" >&2; exit 1; }
+    BUILD_TAGS+=("${FEDORA_VERSION}")
     BUILD_TAGS+=("${DATE}")
     BUILD_TAGS+=("${tag}")
     BUILD_TAGS+=("${tag}-${DATE}")

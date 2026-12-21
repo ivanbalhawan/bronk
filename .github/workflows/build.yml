@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 6 * * *'  # 06:00 UTC daily, after ublue's base rebuild (~03:30 UTC) (IVA-57)
+    - cron: '0 6 * * *'  # 06:00 UTC daily, after ublue's base rebuilds: silverblue-main ~03:30 UTC (IVA-57), ucore stable starts 02:50 UTC and is done by ~04:00 (IVA-100)
   push:
     branches:
       - main
@@ -16,14 +16,26 @@ on:
 env:
   IMAGE_REGISTRY: "ghcr.io/${{ github.repository_owner }}"  # do not edit
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}-${{ inputs.brand_name}}-${{ inputs.stream_name }}
-  cancel-in-progress: true
-
 jobs:
   build_push:
-    name: Build and push image
+    name: Build and push ${{ matrix.variant }}
     runs-on: ubuntu-26.04
+
+    # One job per image: desktop is bronk, server is bronk-server. A failure
+    # in one doesn't cancel the other (IVA-100).
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [desktop, server]
+
+    # Per image, so a new push cancels only the same image's older build
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref || github.run_id }}-${{ matrix.variant }}
+      cancel-in-progress: true
+
+    # The Justfile reads VARIANT: image name, description and build argument
+    env:
+      VARIANT: ${{ matrix.variant }}
 
     permissions:
       contents: read

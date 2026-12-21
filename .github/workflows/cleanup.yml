@@ -4,6 +4,10 @@ name: Clean up old GHCR images
 # versions keep their date tags, so "delete untagged" alone removes nothing.
 # This keeps the newest 14 tagged images (plus whatever `latest` and `45` point
 # to) and deletes the rest along with their signatures. (IVA-30)
+# Runs for each package the build pushes: bronk and bronk-server (IVA-100).
+# Each image tags its own Fedora release; `45` is kept here because both are
+# on 45 today. When one moves on, its new release tag also points at
+# `latest`, so it stays kept either way.
 # With daily builds that's about two weeks of `YYYYMMDD` tags to switch back
 # to, a bit less when merges to main add builds. Older states stay reachable
 # on each machine through its local rollback deployment. (IVA-57)
@@ -17,14 +21,19 @@ on:
         type: boolean
         default: true
 
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
-
 jobs:
   cleanup:
-    name: Delete old image versions
+    name: Delete old ${{ matrix.package }} versions
     runs-on: ubuntu-26.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [bronk, bronk-server]
+
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.package }}
+      cancel-in-progress: false
 
     permissions:
       packages: write
@@ -33,7 +42,7 @@ jobs:
       - name: Clean up GHCR
         uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
-          package: bronk
+          package: ${{ matrix.package }}
           keep-n-tagged: 14
           exclude-tags: latest,45
           delete-untagged: true
