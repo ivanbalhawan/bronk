@@ -15,7 +15,8 @@ image: machine-specific secrets are set up on the machine after install.
   Tour, Parental Controls (`malcontent-control`) and System Monitor (Resources
   instead)
 - `podman.socket` and `tailscaled.service` enabled
-- Anything under [`system_files/`](./system_files) is copied onto `/`
+- Anything under [`system_files/shared/`](./system_files/shared) and
+  [`system_files/desktop/`](./system_files/desktop) is copied onto `/`
 
 ## Using it
 
@@ -69,8 +70,8 @@ sudo bootc rollback && systemctl reboot   # or pick the previous entry in the bo
 | --- | --- |
 | Image name, description, tags, BIB image | [`image-template.env`](./image-template.env) |
 | Base image | [`Containerfile`](./Containerfile) |
-| Packages, services, other changes | numbered scripts in [`build_files/`](./build_files), run in order by [`build.sh`](./build_files/build.sh) |
-| Files to drop onto `/` | [`system_files/`](./system_files) |
+| Packages, services, other changes | numbered scripts in [`build_files/`](./build_files): `shared/` for both images, `desktop/` or `server/` for one. [`build.sh`](./build_files/build.sh) runs them in order by number |
+| Files to drop onto `/` | [`system_files/`](./system_files): `shared/` for both images, `desktop/` or `server/` for one |
 | CI build, sign and push | [`.github/workflows/build.yml`](./.github/workflows/build.yml) |
 | Installer ISO settings | [`disk_config/iso.toml`](./disk_config/iso.toml) |
 | VM disk settings | [`disk_config/disk.toml`](./disk_config/disk.toml) |

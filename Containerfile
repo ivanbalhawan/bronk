@@ -19,8 +19,10 @@ FROM ghcr.io/ublue-os/silverblue-main:45
 # RUN rm /opt && mkdir /opt
 
 ### MODIFICATIONS
-## build.sh runs the numbered scripts in build_files/ in order; add or edit those
-## the following RUN directive runs "build.sh" as recommended.
+## build.sh runs the numbered scripts in build_files/shared/ and
+## build_files/${VARIANT}/ in order; add or edit those.
+## VARIANT picks the image: desktop (bronk) or server (bronk-server).
+ARG VARIANT=desktop
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
