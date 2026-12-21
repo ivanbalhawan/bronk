@@ -68,8 +68,8 @@ sudo bootc rollback && systemctl reboot   # or pick the previous entry in the bo
 
 | What | Where |
 | --- | --- |
-| Image name, description, tags, BIB image | [`image-template.env`](./image-template.env) |
-| Base image | [`Containerfile`](./Containerfile) |
+| Image names, descriptions, tags, BIB image | [`image-template.env`](./image-template.env) |
+| Base images (one per variant) | [`Containerfile`](./Containerfile) |
 | Packages, services, other changes | numbered scripts in [`build_files/`](./build_files): `shared/` for both images, `desktop/` or `server/` for one. [`build.sh`](./build_files/build.sh) runs them in order by number |
 | Files to drop onto `/` | [`system_files/`](./system_files): `shared/` for both images, `desktop/` or `server/` for one |
 | CI build, sign and push | [`.github/workflows/build.yml`](./.github/workflows/build.yml) |
@@ -80,6 +80,7 @@ Local loop:
 
 ```bash
 just build            # -> localhost/bronk:latest
+just build-server     # -> localhost/bronk-server:latest (VARIANT=server)
 just build-qcow2      # disk image from the LOCAL build
 just run-vm-qcow2     # boot it
 just --list           # everything else
