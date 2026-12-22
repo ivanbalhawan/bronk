@@ -14,12 +14,15 @@
 #   desktop/45-kanata     kanata binary (IVA-71)
 #   desktop/50-launcher   app grid: hide extras, default folders (IVA-67)
 #   shared/60-services    systemd units to enable
+#   server/62-updates     stage updates automatically, never reboot (IVA-103)
+#   server/64-cockpit     ucore's Cockpit container, on localhost for tailscale serve (IVA-102)
 #   desktop/65-services   desktop-only units
 #   shared/70-os-release  image name in os-release, toolbox release (IVA-65)
 #   desktop/75-branding   logo, login screen, wallpapers, boot splash (IVA-65)
 #   desktop/80-desktop    checks for the default shortcuts and accent color (IVA-72)
 #   shared/90-checks      smoke checks for the shared steps
 #   desktop/91-checks     smoke checks for the desktop steps
+#   server/91-checks      smoke checks for the server: libvirt, Cockpit, headless (IVA-104)
 #   desktop/99-iso-repos  Fedora repos for ISO builds; keep it last
 # To add a step, add an executable NN-name.sh to the right folder; the number
 # sets its place. File names must be unique across the folders.

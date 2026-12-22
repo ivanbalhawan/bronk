@@ -1,7 +1,8 @@
 # Image signing keys
 
-CI signs every image with cosign. Machines only accept bronk images signed by
-one of the two public keys baked into the image:
+CI signs every image (bronk and bronk-server) with the same cosign key.
+Machines only accept those images signed by one of the two public keys baked
+into the image:
 
 | Key | Public key (in repo) | Private key lives in |
 | --- | --- | --- |
@@ -9,9 +10,10 @@ one of the two public keys baked into the image:
 | Standby: the next active key | `cosign-standby.pub` | Password manager **only**, never on GitHub |
 
 Both public keys end up in `/etc/pki/containers/` and in one `sigstoreSigned`
-entry in `/etc/containers/policy.json` via `keyPaths` (see
+entry per image (`ghcr.io/ivanbalhawan/bronk` and `.../bronk-server`) in
+`/etc/containers/policy.json` via `keyPaths` (see
 `build_files/shared/20-signing.sh`). `keyPaths` means "signed by any of these keys". Don't
-split it into two entries: the entries are ANDed, so every image would need
+split an image's entry into two: entries for the same image are ANDed, so every image would need
 both signatures.
 
 Because every machine already trusts the standby key, switching to it needs no

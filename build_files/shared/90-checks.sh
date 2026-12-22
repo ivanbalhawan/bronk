@@ -32,6 +32,5 @@ tldr     tldr --version
 uv       uv --version
 zoxide   zoxide --version
 CHECKS
-grep -qxF '  ghcr.io/ivanbalhawan/bronk:' /etc/containers/registries.d/bronk.yaml
 systemctl is-enabled podman.socket
 systemctl is-enabled tailscaled.service

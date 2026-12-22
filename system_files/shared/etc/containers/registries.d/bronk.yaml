@@ -1,3 +1,5 @@
 docker:
   ghcr.io/ivanbalhawan/bronk:
     use-sigstore-attachments: true
+  ghcr.io/ivanbalhawan/bronk-server:
+    use-sigstore-attachments: true

@@ -135,6 +135,23 @@ build $target_image=image_name $tag=default_tag:
 build-server $tag=default_tag:
     VARIANT=server just build "${SERVER_IMAGE_NAME}" "${tag}"
 
+# Render the Butane config for a fresh bronk-server install (IVA-105)
+[group('Server')]
+butane hostname:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! "{{ hostname }}" =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$ ]]; then
+        echo "ERROR: '{{ hostname }}' isn't a valid hostname (a-z, 0-9 and -, up to 63)" >&2
+        exit 1
+    fi
+    mkdir -p output
+    out="output/{{ hostname }}.ign"
+    sed 's/@HOSTNAME@/{{ hostname }}/g' disk_config/bronk-server.bu \
+        | podman run --rm -i quay.io/coreos/butane:release --pretty --strict > "${out}.tmp"
+    podman run --rm -i quay.io/coreos/ignition-validate:release - < "${out}.tmp"
+    mv "${out}.tmp" "${out}"
+    echo "Wrote ${out}"
+
 # Split the image for smaller updates (New)!
 rechunk $target_image=image_name $tag=default_tag:
     #!/usr/bin/env bash
