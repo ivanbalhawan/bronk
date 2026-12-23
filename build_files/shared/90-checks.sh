@@ -5,7 +5,8 @@
 
 set -ouex pipefail
 
-# Keep in sync with the dnf5 install list in 30-packages.sh: "<package> <command to run>"
+# Keep in sync with the dnf5 install list in 30-packages.sh, plus tailscale
+# (desktop/35-tailscale.sh; from the base image on the server): "<package> <command to run>"
 # Except glab: it creates $HOME/.config on every start, even for --version, and
 # /root (a symlink to /var/roothome) points nowhere until boot, so it can't run here.
 # The build has no terminal; TERM is set because some tools need one even for --version.

@@ -29,7 +29,6 @@ dnf5 install -y \
     neovim \
     pipx \
     ripgrep \
-    tailscale \
     tldr \
     uv \
     zoxide
