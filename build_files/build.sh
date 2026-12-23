@@ -10,6 +10,7 @@
 #   shared/20-signing     image signature trust (docs/signing.md)
 #   desktop/25-removals   Firefox package, htop, nvtop, unused GNOME apps
 #   shared/30-packages    dnf5 installs, base-package guard
+#   desktop/35-tailscale  Tailscale from its own repo
 #   desktop/40-fonts      Nerd Fonts (IVA-66)
 #   desktop/45-kanata     kanata binary (IVA-71)
 #   desktop/50-launcher   app grid: hide extras, default folders (IVA-67)
