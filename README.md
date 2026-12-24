@@ -10,7 +10,8 @@ image: machine-specific secrets are set up on the machine after install.
 The same repo also builds `ghcr.io/ivanbalhawan/bronk-server`, a headless
 home server image on [`ghcr.io/ublue-os/ucore-hci:stable`](https://github.com/ublue-os/ucore),
 signed with the same key. It gets the shared build steps (`build_files/shared/`)
-and is still being set up; this README covers bronk.
+and is still being set up; this README covers bronk. To put a machine on
+bronk-server, see [docs/server.md](./docs/server.md).
 
 ## What's different from silverblue-main
 
