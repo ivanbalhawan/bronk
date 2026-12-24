@@ -15,7 +15,8 @@
 #   desktop/45-kanata     kanata binary (IVA-71)
 #   desktop/50-launcher   app grid: hide extras, default folders (IVA-67)
 #   shared/60-services    systemd units to enable
-#   server/62-updates     stage updates automatically, never reboot (IVA-103)
+#   server/62-updates     stage updates automatically, never reboot (IVA-103);
+#                         rpm-ostree checks signatures with the system policy (IVA-123)
 #   server/64-cockpit     ucore's Cockpit container, on localhost for tailscale serve (IVA-102)
 #   desktop/65-services   desktop-only units
 #   shared/70-os-release  image name in os-release, toolbox release (IVA-65)
